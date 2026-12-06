@@ -28,3 +28,13 @@ python3 bench.py compare --boot /path/to/boot.bin --stock /path/to/stock-main.bi
 
 - [مرجع Even Realities الرسمي لمساحة التطبيق](https://github.com/even-realities/everything-evenhub/blob/ff9d3b9a8861cd4a71032c16657a3352f8733cb2/harness/checklists/design-guidelines.md)
 - [نموذج Blackwall وحدوده](https://github.com/hmmhmmhm/blackwall/blob/f8f632ae0a8e6146dfbbe6279b440ac8c82ccefa/docs/data/original-boot-stock24-profile.json)
+
+## اختبار واجهة عربية على 2.4.0.24
+
+يولد السكربت صورة main تجريبية بتعريب تسع عبارات ثابتة. يرسم الفيرموير كل عبارة من مورد خط مضمن. يدعم هذا الإصدار لوحة الأخبار في الاختبار، أما الرسائل الحرة والإشعارات بالعربية واختيار اللغة من الإعدادات فلم تنفذ. يتطلب البناء Pillow مع RAQM وخط Noto Sans Arabic Regular المطابق للبصمة المسجلة في السكربت.
+
+```sh
+python3 firmware/build_arabic_ui.py stock-main.bin /usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf main-arabic-ui.bin
+```
+
+شغلت النسختان مرتين لكل منهما على Renode 1.17.0 Linux x86-64 مع نموذج Blackwall المثبت. استعملت النسختان نفس محمل الإقلاع ونفس ملفات العتاد ونفس سيناريو الإدخال. تم تكييف مسارات الملفات للمضيف. يحتوي firmware/dashboard-runs.json على القياسات عند بلوغ نفس نقطة التقاط اللوحة. تحقق الاختبار من تطابق الإطار مع ذاكرة العرض. لم تختبر عملية تثبيت أو استرداد على نظارة.
