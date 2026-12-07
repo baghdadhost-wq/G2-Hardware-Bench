@@ -1,4 +1,5 @@
 #include "render.h"
+#include "paragraph.h"
 struct glyph {
     uint16_t cp, offset;
     int8_t left, top;
@@ -33,8 +34,9 @@ static void composite(const struct arabic_surface *s, const struct glyph *g, int
 }
 
 static int render_line(const uint8_t *input, unsigned bytes, const struct arabic_surface *s, int draw) {
-    if (!s || !s->pixels || !s->width || !s->height || s->width > 576 || s->height > 288 ||
-        s->stride < s->width || s->size < (uint32_t)s->height*s->stride || s->baseline > s->height)
+    if (!s || !s->width || s->width > 576 || (draw && (!s->pixels || !s->height ||
+        s->height > 288 || s->stride < s->width || s->size < (uint32_t)s->height*s->stride ||
+        s->baseline > s->height)))
         return -1;
     uint16_t visual[64];
     int count = arabic_layout(input, bytes, visual, 64);
@@ -72,38 +74,49 @@ int arabic_render(const uint8_t *input, unsigned bytes, const struct arabic_surf
     return render_line(input, bytes, s, 1);
 }
 
-int arabic_paragraph(const uint8_t *input, unsigned bytes, const struct arabic_surface *s,
-                     unsigned line_height) {
-    /* Keep a bounded plan so an unsupported late word cannot partially paint. */
-    struct span { unsigned short begin, end; } lines[16];
-    if ((bytes && !input) || !line_height || line_height > 288 ||
-        render_line(0, 0, s, 0) < 0 || s->baseline >= line_height) return -1;
+
+int arabic_plan_lines(const uint8_t *input, unsigned bytes, unsigned width, unsigned limit,
+                      struct line_span *lines) {
+    if ((bytes && (!input || !lines)) || !width || width > 576) return -1;
     if (bytes > 1024) return -2;
+    const struct arabic_surface metrics = {.width = (uint16_t)width};
     if (!bytes) return 0;
     unsigned pos = 0, count = 0;
     do {
-        if (count == 16 || (count + 1)*line_height > s->height) return -2;
+        if (count >= limit) return -2;
         while (pos < bytes && input[pos] == ' ') ++pos;
         unsigned begin = pos, end = pos;
         while (pos < bytes && input[pos] != '\n') {
             unsigned word_end = pos;
             while (word_end < bytes && input[word_end] != ' ' && input[word_end] != '\n')
                 ++word_end;
-            int width = render_line(input + begin, word_end - begin, s, 0);
+            int width = render_line(input + begin, word_end - begin, &metrics, 0);
             if (width == -2 && end > begin) break;
             if (width < 0) return width;
             end = word_end;
             pos = word_end;
             while (pos < bytes && input[pos] == ' ') ++pos;
         }
-        lines[count++] = (struct span){begin, end};
+        lines[count++] = (struct line_span){begin, end};
         if (pos == bytes) break;
         if (input[pos] == '\n') ++pos;
     } while (1);
+    return (int)count;
+}
+
+int arabic_paragraph(const uint8_t *input, unsigned bytes, const struct arabic_surface *s,
+                     unsigned line_height) {
+    struct line_span lines[16];
+    if (!s || !s->pixels || !s->height || s->height > 288 || s->stride < s->width ||
+        s->size < (uint32_t)s->height*s->stride || !line_height || line_height > 288 ||
+        s->baseline > s->height || s->baseline >= line_height) return -1;
+    unsigned limit = s->height / line_height;
+    int count = arabic_plan_lines(input, bytes, s->width, limit < 16 ? limit : 16, lines);
+    if (count < 0) return count;
     struct arabic_surface row = *s;
     row.height = line_height;
     row.size = line_height * s->stride;
-    for (unsigned i = 0; i < count; ++i) {
+    for (int i = 0; i < count; ++i) {
         row.pixels = s->pixels + i*row.size;
         render_line(input + lines[i].begin, lines[i].end - lines[i].begin, &row, 1);
     }

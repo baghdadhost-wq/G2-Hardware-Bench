@@ -1,0 +1,75 @@
+{
+  "thumb_sha256": "a0411bad671a5334df08ce1a7f68275b62c1ad62634c72ed331c175b0d419457",
+  "tests": [
+    {
+      "case": "wide",
+      "input_bytes": 18,
+      "width": 120,
+      "result": 0,
+      "lines": 1
+    },
+    {
+      "case": "narrow",
+      "input_bytes": 18,
+      "width": 35,
+      "result": 0,
+      "lines": 3
+    },
+    {
+      "case": "mixed-last-line",
+      "input_bytes": 18,
+      "width": 60,
+      "result": 0,
+      "lines": 2
+    },
+    {
+      "case": "explicit-breaks",
+      "input_bytes": 17,
+      "width": 120,
+      "result": 0,
+      "lines": 4
+    },
+    {
+      "case": "full-field",
+      "input_bytes": 511,
+      "width": 75,
+      "result": 0,
+      "lines": 29
+    },
+    {
+      "case": "word-overflow",
+      "input_bytes": 8,
+      "width": 3,
+      "result": -2,
+      "lines": 0
+    },
+    {
+      "case": "late-unsupported",
+      "input_bytes": 13,
+      "width": 120,
+      "result": -1,
+      "lines": 0
+    },
+    {
+      "case": "ascii",
+      "input_bytes": 13,
+      "width": 30,
+      "result": 0,
+      "lines": 1
+    },
+    {
+      "case": "empty",
+      "input_bytes": 0,
+      "width": 45,
+      "result": 0,
+      "lines": 0
+    },
+    {
+      "case": "no-width",
+      "input_bytes": 8,
+      "width": 0,
+      "result": -1,
+      "lines": 0
+    }
+  ]
+}

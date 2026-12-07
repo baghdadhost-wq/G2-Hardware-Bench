@@ -1,9 +1,8 @@
-#include "layout.h"
+#include "notification_label.h"
 
 /* The LVGL setter copies its argument before returning. The diagnostic links
  * against the stock setter; a source build can use its ordinary LVGL symbol. */
-struct _lv_obj_t;
-extern void lv_label_set_text(struct _lv_obj_t *label, const char *text);
+
 
 int notification_label_update(struct _lv_obj_t *label, const uint8_t *text,
                               unsigned field_capacity) {
@@ -25,17 +24,7 @@ int notification_label_update(struct _lv_obj_t *label, const uint8_t *text,
     uint8_t visual[3 * 64 + 1];
     unsigned n = 0;
     for (int i = 0; i < count; ++i) {
-        unsigned cp = glyphs[i];
-        if (cp < 128) {
-            visual[n++] = (uint8_t)cp;
-        } else if (cp < 2048) {
-            visual[n++] = (uint8_t)(0xc0 | (cp >> 6));
-            visual[n++] = (uint8_t)(0x80 | (cp & 63));
-        } else {
-            visual[n++] = (uint8_t)(0xe0 | (cp >> 12));
-            visual[n++] = (uint8_t)(0x80 | ((cp >> 6) & 63));
-            visual[n++] = (uint8_t)(0x80 | (cp & 63));
-        }
+        n += arabic_encode_glyph(glyphs[i], (char *)visual + n);
     }
     visual[n] = 0;
     lv_label_set_text(label, (const char *)visual);
