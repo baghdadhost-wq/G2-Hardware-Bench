@@ -12,17 +12,29 @@ def font_resource(atlas, address):
         raise ValueError("Expected sorted unique glyphs from generate_atlas.py")
     records = bytearray(16)
     maps = bytearray()
+    packed = bytearray()
     for index, (cp, offset, left, top, width, height, advance) in enumerate(rows, 1):
         if offset + ((width + 1) // 2) * height > len(pixels):
             raise ValueError("Bitmap exceeds atlas")
-        records.extend(struct.pack("<IHHHHhh", offset, advance * 16, 0, width, height, left, -top-height))
+        # LVGL plain A4 continues into the next row on the remaining nibble.
+        # The render.c atlas instead pads each row to a full byte.
+        first_byte = len(packed)
+        for y in range(height):
+            for x in range(width):
+                pair = pixels[offset + y * ((width + 1) // 2) + x // 2]
+                level = pair & 15 if x % 2 else pair >> 4
+                if (y * width + x) % 2:
+                    packed[-1] |= level
+                else:
+                    packed.append(level << 4)
+        records.extend(struct.pack("<IHHHHhh", first_byte, advance * 16, 0, width, height, left, -top-height))
         maps.extend(struct.pack("<IHHIIHBx", cp, 1, index, 0, 0, 0, 2))
     if len(rows) >= 512:
         raise ValueError("Too many character maps")
     glyph_ptr = address + 20
     map_ptr = glyph_ptr + len(records)
     pixels_ptr = map_ptr + len(maps)
-    return struct.pack("<4I2H", pixels_ptr, glyph_ptr, map_ptr, 0, 0, (4 << 9) | len(rows)) + records + maps + pixels
+    return struct.pack("<4I2H", pixels_ptr, glyph_ptr, map_ptr, 0, 0, (4 << 9) | len(rows)) + records + maps + packed
 
 
 def shape_text(library, text):
