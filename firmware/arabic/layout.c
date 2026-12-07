@@ -1,7 +1,7 @@
 #include "layout.h"
 #include "forms.h"
 enum { LIMIT = 64 };
-enum direction { RTL, LTR, NUMBER, SPACE };
+enum direction { RTL, LTR, NUMBER, NEUTRAL };
 struct cluster { uint16_t base; uint8_t mark_start, marks, dir; };
 
 static int letter(unsigned c) {
@@ -20,13 +20,15 @@ static unsigned lam_alef(unsigned c) {
     }
 }
 static int number(unsigned c) {
-    return (c >= '0' && c <= '9') || (c >= 0x660 && c <= 0x669);
+    return (c >= '0' && c <= '9') || (c >= 0x660 && c <= 0x669) || (c >= 0x6f0 && c <= 0x6f9);
 }
 static int direction_of(unsigned c) {
     if (letter(c) || c == 0x61f) return RTL;
     if (number(c)) return NUMBER;
     if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) return LTR;
-    if (c == ' ') return SPACE;
+    if (c == ' ' || c == '.' || c == ',' || c == ':' || c == '!' ||
+        c == '-' || c == '/' || c == 0x60c || c == 0x61b ||
+        c == 0x66b || c == 0x66c) return NEUTRAL;
     return -1;
 }
 int arabic_layout(const uint8_t *input, unsigned bytes, uint16_t *visual, unsigned capacity) {
@@ -73,13 +75,22 @@ int arabic_layout(const uint8_t *input, unsigned bytes, uint16_t *visual, unsign
         joins_left = after;
     }
     if (write + used_marks > capacity || ((write || used_marks) && !visual)) return -2;
+    /* Preserve numeric punctuation inside a number in the same digit set. */
+    for (unsigned i = 1; i + 1 < write; ++i) {
+        unsigned cp = clusters[i].base;
+        unsigned first = clusters[i-1].base, last = clusters[i+1].base;
+        if (number(first) && number(last) &&
+            ((first <= '9' && last <= '9') || ((first >> 4) == (last >> 4))) &&
+            (cp == '.' || cp == ',' || cp == ':' || cp == 0x60c || cp == 0x66b || cp == 0x66c))
+            clusters[i].dir = clusters[i-1].dir;
+    }
     /* Spaces between Latin words stay inside the LTR span. Numbers are
      * independent spans so Arabic-base numeric fields separated by spaces
      * keep their RTL field order. Other neutrals are outside this subset. */
     for (unsigned i = 0; i < write;) {
-        if (clusters[i].dir != SPACE) { ++i; continue; }
+        if (clusters[i].dir != NEUTRAL) { ++i; continue; }
         unsigned end = i+1;
-        while (end < write && clusters[end].dir == SPACE) ++end;
+        while (end < write && clusters[end].dir == NEUTRAL) ++end;
         int inside = i && end < write && clusters[i-1].dir == LTR && clusters[end].dir == LTR;
         for (; i < end; ++i) clusters[i].dir = inside ? LTR : RTL;
     }

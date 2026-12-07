@@ -1,0 +1,42 @@
+{
+  "fixture_sha256": "a1f60a6c67f926637e23582c3f12ffc3e2f62b6e78b5f9c263287967f4a0e49c",
+  "backend": "Renode 1.17.0, pinned Blackwall stock24 board, isolated ARM image",
+  "natural_phone_notification": false,
+  "rows": [
+    {
+      "text": "السلام عليكم",
+      "advance": 83,
+      "pixel_sha256": "4888d29a706a4c7a044907b7f3522ab8004629ed2e0815001244c4029dd00552"
+    },
+    {
+      "text": "موعد المحاضرة ١٢:٣٥",
+      "advance": 143,
+      "pixel_sha256": "43418db82351cfa6e220c4253763c7d7444a02aa1fb8feddb5f81e2faa2793d5"
+    },
+    {
+      "text": "غدا اجتماع G2",
+      "advance": 96,
+      "pixel_sha256": "9ab63676a2f1bd786b0112e8d0e7c3c7c60c41f66d4c5186a2c806df34471a55"
+    },
+    {
+      "text": "لا توجد أخبار!",
+      "advance": 86,
+      "pixel_sha256": "1c61c6b8334dde5f5928a134d82a3aa8055261cf1da30bbd8fd787cf48489212"
+    },
+    {
+      "text": "بَب",
+      "advance": 24,
+      "pixel_sha256": "c8c90e996566774c53fd3ee0b9c050102dde996930defc9432a4f505789d7b1f"
+    },
+    {
+      "text": "السلام عليكم",
+      "advance": 83,
+      "pixel_sha256": "4888d29a706a4c7a044907b7f3522ab8004629ed2e0815001244c4029dd00552"
+    },
+    {
+      "text": "س🙂",
+      "advance": -1,
+      "pixel_sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a"
+    }
+  ]
+}
