@@ -1,0 +1,60 @@
+{
+  "decoded_glyphs": 254,
+  "rejection_codes": [
+    -2,
+    -1
+  ],
+  "stock_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "component_sha256": "9e9b3a11b9f9000bf9f8dc1b3bfd173b3876b90ea244a9be9a5c728a99f4d560",
+  "scope": "Consecutive widget updates in one snapshot; test-provided font and function entry",
+  "rows": [
+    {
+      "input": "android",
+      "field": "title",
+      "text": "موعد اليوم",
+      "visual_bytes": 28
+    },
+    {
+      "input": "android",
+      "field": "body",
+      "text": "المحاضرة الساعة 12",
+      "visual_bytes": 46
+    },
+    {
+      "input": "ios",
+      "field": "title",
+      "text": "رسالة",
+      "visual_bytes": 15
+    },
+    {
+      "input": "ios",
+      "field": "body",
+      "text": "وصل ملف G2",
+      "visual_bytes": 22
+    },
+    {
+      "input": "android",
+      "field": "title",
+      "text": "بببببببببببببببببببببببببببببب",
+      "visual_bytes": 90
+    },
+    {
+      "input": "android",
+      "field": "body",
+      "text": "Hello",
+      "visual_bytes": 5
+    },
+    {
+      "input": "android",
+      "field": "title",
+      "text": "",
+      "visual_bytes": 0
+    },
+    {
+      "input": "android",
+      "field": "body",
+      "text": "",
+      "visual_bytes": 0
+    }
+  ]
+}
