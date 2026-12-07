@@ -1,0 +1,31 @@
+{
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "sram_snapshot_sha256": "eb72edb175e05287c463aaa26ddaac8f398d04cada4cd6d87f3e169536cbf707",
+  "scope": "isolated stock iOS callback and UI argument loads; host Arabic renderer; no BLE or panel",
+  "results": [
+    {
+      "field": "title",
+      "text": "موعد اليوم",
+      "rows": 1,
+      "pixel_sha256": "7232ca2cc67a9efbc52752ec1cad014727cc44d18e475079ef256a2a3b40abed"
+    },
+    {
+      "field": "body",
+      "text": "المحاضرة الساعة 12",
+      "rows": 1,
+      "pixel_sha256": "dc8aa6b0b0e918051dbe6480bca19b8a338ef12771cccce3ed4fb620ed2cb253"
+    },
+    {
+      "field": "title",
+      "text": "رسالة",
+      "rows": 1,
+      "pixel_sha256": "a024a09afdbb2103f6307a45f0ef31184b5550c1f10376e0cb9778f07ac4659c"
+    },
+    {
+      "field": "body",
+      "text": "وصل ملف G2",
+      "rows": 1,
+      "pixel_sha256": "62d8ac21d20f04e757270464d43f2ee617939e3b1acecfb07168f64e31551cfb"
+    }
+  ]
+}
