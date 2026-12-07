@@ -13,6 +13,7 @@ rows = []
 for i, case in enumerate(cases):
     data = bytearray(case['text'].encode('utf8'))
     bus.WriteBytes(Array[Byte](list(data)), 0x20001100)
+    bus.WriteDoubleWord(0x2000100c, int(case.get('paragraph', False)))
     bus.WriteDoubleWord(0x20001004, len(data))
     bus.WriteDoubleWord(0x20001000, 1)
     EmulationManager.Instance.CurrentEmulation.StartAll()

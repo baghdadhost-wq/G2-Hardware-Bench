@@ -11,4 +11,8 @@ struct arabic_surface {
     uint16_t width, height, stride, baseline;
 };
 int arabic_render(const uint8_t *input, unsigned bytes, const struct arabic_surface *surface);
+/* Greedy whole-word wrapping at ASCII spaces and explicit LF breaks. Returns
+ * the row count. Input/output must not overlap. Word overflow returns -2. */
+int arabic_paragraph(const uint8_t *input, unsigned bytes, const struct arabic_surface *surface,
+                     unsigned line_height);
 #endif

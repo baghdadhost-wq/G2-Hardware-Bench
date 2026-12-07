@@ -9,7 +9,14 @@ static void entry(void) {
     for (;;) {
         if (request[0] != 1) continue;
         for (unsigned i=0; i<canvas.size; ++i) pixels[i]=0;
-        int result = arabic_render(RAM_ADDR(0x20001100), request[1], &canvas);
+        int result;
+        if (request[3]) {
+            canvas.baseline = 18;
+            result = arabic_paragraph(RAM_ADDR(0x20001100), request[1], &canvas, 24);
+        } else {
+            canvas.baseline = 30;
+            result = arabic_render(RAM_ADDR(0x20001100), request[1], &canvas);
+        }
         request[2] = (uint32_t)result;
         __asm__ volatile ("" ::: "memory");
         request[0] = 2;

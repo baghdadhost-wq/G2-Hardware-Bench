@@ -1,6 +1,6 @@
 # Runtime single-line renderer
 
-The Cortex-M55 in the fixed Blackwall board ran one diagnostic image. After reset the driver supplied successive logical UTF-8 lines through a test buffer, without replacing code, glyph records or the board. The ARM code selected joining forms, ordered the runs, looked up the glyphs, and wrote the 256 by 48 grayscale surface. The contact sheet shows the first five guest buffers in order. The sixth input repeats the first. The seventh verifies unsupported input. The test surface is distinct from the G2 panel.
+The Cortex-M55 in the fixed Blackwall board ran one diagnostic image. After reset the driver supplied successive logical UTF-8 lines through a test buffer, without replacing code, glyph records or the board. The ARM code selected joining forms, ordered the runs, looked up the glyphs, and wrote the 256 by 48 grayscale surface. The contact sheet shows the first five guest buffers in order. The sixth input repeats the first. The seventh verifies unsupported input. The additional paragraph cases check automatic wrapping, explicit breaks, a trailing empty line and fail-before-draw behavior. The test surface is distinct from the G2 panel.
 
 ![Rendered guest buffers](evidence/runtime-lines.png)
 
@@ -20,7 +20,7 @@ python "$D/run_render.py" "$OUT" "$RENODE"
 python "$D/check_render.py" "$OUT"
 ```
 
-The target uses the common Thumb instruction subset on the M55. The atlas stores packed 4-bit ink. The output accepts a caller-owned 8-bit buffer with declared size, stride, width and baseline. It composites ink for one bounded Arabic-base line. Mark positioning is approximate. Paragraph bidi, wrapping and complete Unicode coverage remain open.
+The target uses the common Thumb instruction subset on the M55. The atlas stores packed 4-bit ink. The output accepts a caller-owned 8-bit buffer with declared size, stride, width and baseline. It composites ink for one bounded Arabic-base line. Mark positioning is approximate. The paragraph API wraps whole words using the shaped pixel advance, respects explicit LF and right-aligns each resulting line. It rejects a word wider than the surface and validates every line before drawing. General paragraph bidi and complete Unicode coverage remain open.
 
 ## System integration
 

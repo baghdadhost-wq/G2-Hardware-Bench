@@ -1,0 +1,72 @@
+{
+  "fixture_sha256": "2ca9e2d282fe97e0a0e588d8a0fdf2e10da7f0cdb2cf9d8fde79a664149fa3b5",
+  "backend": "Renode 1.17.0, pinned Blackwall stock24 board, isolated ARM image",
+  "natural_phone_notification": false,
+  "rows": [
+    {
+      "text": "السلام عليكم",
+      "advance": 83,
+      "pixel_sha256": "4888d29a706a4c7a044907b7f3522ab8004629ed2e0815001244c4029dd00552"
+    },
+    {
+      "text": "موعد المحاضرة ١٢:٣٥",
+      "advance": 143,
+      "pixel_sha256": "43418db82351cfa6e220c4253763c7d7444a02aa1fb8feddb5f81e2faa2793d5"
+    },
+    {
+      "text": "غدا اجتماع G2",
+      "advance": 96,
+      "pixel_sha256": "9ab63676a2f1bd786b0112e8d0e7c3c7c60c41f66d4c5186a2c806df34471a55"
+    },
+    {
+      "text": "لا توجد أخبار!",
+      "advance": 86,
+      "pixel_sha256": "1c61c6b8334dde5f5928a134d82a3aa8055261cf1da30bbd8fd787cf48489212"
+    },
+    {
+      "text": "بَب",
+      "advance": 24,
+      "pixel_sha256": "c8c90e996566774c53fd3ee0b9c050102dde996930defc9432a4f505789d7b1f"
+    },
+    {
+      "text": "السلام عليكم",
+      "advance": 83,
+      "pixel_sha256": "4888d29a706a4c7a044907b7f3522ab8004629ed2e0815001244c4029dd00552"
+    },
+    {
+      "text": "س🙂",
+      "advance": -1,
+      "pixel_sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a"
+    },
+    {
+      "text": "موعد المحاضرة القادمة الساعة ١٢:٣٥ في قاعة الاجتماعات",
+      "advance": 2,
+      "pixel_sha256": "96ab0e6724b109053d03e916a756cd8245378c1847c3822008099db9ef61159f"
+    },
+    {
+      "text": "باب\nمرحبا G2",
+      "advance": 2,
+      "pixel_sha256": "46e31db2d4b7d2b13d5f37bd356304bd3d4a4ba18541e9b7bd90ef407c9b0416"
+    },
+    {
+      "text": "باب\n",
+      "advance": 2,
+      "pixel_sha256": "8838f9f105f3a14120000c506fe745250b914ea2ea62385e0454c0bcc9706ee8"
+    },
+    {
+      "text": "باب\nسلام\nموعد",
+      "advance": -2,
+      "pixel_sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a"
+    },
+    {
+      "text": "باب\n🙂",
+      "advance": -1,
+      "pixel_sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a"
+    },
+    {
+      "text": "ببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببب",
+      "advance": -2,
+      "pixel_sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a"
+    }
+  ]
+}
