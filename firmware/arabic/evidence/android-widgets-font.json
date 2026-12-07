@@ -1,0 +1,93 @@
+{
+  "stock": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "sram": "803ef19a64e155eac81476ee47455322e0be557f9a38ec6b6920bc53c05ef9ce",
+  "itcm": "567a6f4bd8fffa1e777853ffc65e2e9a49c4464f18d05cddd0f758c3edce424a",
+  "diagnostic_font": true,
+  "scope": "Stock parser, separate original view and setter trials; no BLE or panel capture",
+  "results": [
+    {
+      "message": 0,
+      "field": "title",
+      "text": "First",
+      "widget": "0x202a40bc",
+      "independent_copy": true,
+      "setter_returned": true,
+      "last_lookup": [
+        "0x0",
+        "0x2000299c",
+        "0x7a8488"
+      ],
+      "fault": null
+    },
+    {
+      "message": 0,
+      "field": "body",
+      "text": "Hello",
+      "widget": "0x202a4380",
+      "independent_copy": true,
+      "setter_returned": true,
+      "last_lookup": [
+        "0x0",
+        "0x2000299c",
+        "0x7a8488"
+      ],
+      "fault": null
+    },
+    {
+      "message": 1,
+      "field": "title",
+      "text": "موعد اليوم",
+      "widget": "0x202a40bc",
+      "independent_copy": true,
+      "setter_returned": true,
+      "last_lookup": [
+        "0xfee3",
+        "0x20005b54",
+        "0x21002000"
+      ],
+      "fault": null
+    },
+    {
+      "message": 1,
+      "field": "body",
+      "text": "المحاضرة الساعة 12",
+      "widget": "0x202a4380",
+      "independent_copy": true,
+      "setter_returned": true,
+      "last_lookup": [
+        "0xfe8d",
+        "0x20005b54",
+        "0x21002000"
+      ],
+      "fault": null
+    },
+    {
+      "message": 2,
+      "field": "title",
+      "text": "رسالة",
+      "widget": "0x202a40bc",
+      "independent_copy": true,
+      "setter_returned": true,
+      "last_lookup": [
+        "0xfead",
+        "0x20005b54",
+        "0x21002000"
+      ],
+      "fault": null
+    },
+    {
+      "message": 2,
+      "field": "body",
+      "text": "وصل ملف G2",
+      "widget": "0x202a4380",
+      "independent_copy": true,
+      "setter_returned": true,
+      "last_lookup": [
+        "0xfeed",
+        "0x20005b54",
+        "0x21002000"
+      ],
+      "fault": null
+    }
+  ]
+}
