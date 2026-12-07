@@ -35,3 +35,23 @@ zig cc -target thumb-freestanding-eabi -mcpu=cortex_m3 -Os -ffreestanding -fno-s
 zig objcopy -O binary /tmp/layout.elf /tmp/layout.bin
 python firmware/arabic/test_layout.py /tmp/layout.so --thumb /tmp/layout.bin
 ```
+
+## رسم نص تجريبي حرفا بحرف في واجهة الفيرموير
+
+نفذ اختباران مستقلان على نموذج Blackwall المثبت وRenode 1.17.0، من محمل إقلاع stock 2.4.0.24 إلى لوحة الأخبار. يعرض السطر الأول تسلسل Unicode المنطقي والسطر الثاني ناتج layout.c البصري المحسوب عند بناء الصورة. لكل رمز سجل رسومي مستقل، ويتضمن «سلام» رسما مركبا للام والألف. في الأعلى ظهرت الأشكال منفصلة، وفي الأسفل ظهرت «سلام» و«باب» مقروءتين. قورنت بايتات الإطار مباشرة بذاكرة العرض في كل تشغيل، وكانت مخالفات الوصول ورفض العرض صفرا. الصور المنشورة زيد سطوعها بعامل 32 للقراءة.
+
+- [لقطة سلام](firmware/arabic/evidence/salaam.png)
+- [لقطة باب](firmware/arabic/evidence/baab.png)
+- [بصمات الصورتين والإطارين والقياسات](firmware/arabic/evidence/runs.json)
+- [مولد الاختبار](firmware/arabic/glyph_probe.py)
+
+لبناء حالة الاختبار بعد بناء layout.so والنسخة السابقة ذات العبارات التسع:
+
+```sh
+python firmware/arabic/glyph_probe.py main-arabic-ui.bin /usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf /tmp/layout.so probe.bin --text سلام
+python bench.py compare --boot boot.bin --stock stock-main.bin --candidate probe.bin --output /path/to/new-run
+```
+
+### المهمة التالية ومعيار قبولها
+
+تتبع وصول إشعار متغير من واجهة الإدخال العادية إلى مخزن النص قبل قياس السطر، وتحديد من يملك المخزن ومتى يحرره. ربط المخطط في هذا الموضع مع تمرير غير العربي والمحافظة على مخزن المصدر، وإكمال تغطية الخط ومواضع الحركات والالتفاف. يقبل الدمج بعد إرسال نصين مختلفين إلى **صورة main واحدة بنفس البصمة** من دون إعادة بنائها، والتحقق من ترتيب النص المختلط وبكسلات كل سطر. المسار الطبيعي للإشعارات ما زال مفتوحا. صورتا هذا الاختبار تشخيصيتان، والتثبيت والاسترداد الفعليان ما زالا بانتظار نظارة وطريقة استرداد مؤهلة كما في خطة التأهيل أعلاه.

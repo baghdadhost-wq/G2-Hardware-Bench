@@ -1,0 +1,28 @@
+[
+  {
+    "text": "سلام",
+    "main_sha256": "52163be6e68877cdeaa60f69ee561b156bcbf635d840acffde0f57c68eaecaf8",
+    "frame_sha256": "3cf1be0cce58393af51cbd4b8a2077b93b81646eb037d557c5577f16bbc93ac0",
+    "frame_equals_sram": true,
+    "stop": "wire-complete",
+    "pc": "0x560f6a",
+    "guard_accesses": 0,
+    "screen_rejections": 0,
+    "virtual_ticks": 20863517000,
+    "instructions": 204080336,
+    "captures": 3
+  },
+  {
+    "text": "باب",
+    "main_sha256": "9ecc00f3932921ddd2ea76798c9e2f087ea4f87f51d060d54d428043405a6415",
+    "frame_sha256": "427c7b8b019127361be2122f779d68097ca979da179fe0bedb5e75dc54cbc842",
+    "frame_equals_sram": true,
+    "stop": "wire-complete",
+    "pc": "0x560f6a",
+    "guard_accesses": 0,
+    "screen_rejections": 0,
+    "virtual_ticks": 20862363000,
+    "instructions": 203943958,
+    "captures": 3
+  }
+]
